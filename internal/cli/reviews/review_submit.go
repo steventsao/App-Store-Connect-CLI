@@ -147,6 +147,7 @@ Examples:
 				return fmt.Errorf("review submit: %w", err)
 			}
 			submitcli.SubmissionSubscriptionPreflight(requestCtx, client, resolvedAppID, "asc review submit")
+			submitcli.SubmissionIAPPreflight(requestCtx, client, resolvedAppID, "asc review submit")
 
 			submitResult, err := submitcli.SubmitResolvedVersion(requestCtx, client, submitcli.SubmitResolvedVersionOptions{
 				AppID:                    resolvedAppID,

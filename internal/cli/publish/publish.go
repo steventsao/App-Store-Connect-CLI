@@ -735,8 +735,16 @@ Examples:
 						submitRequestTimeout,
 						"asc publish appstore --submit",
 					)
+					submitcli.SubmissionIAPPreflightWithTimeout(
+						submitCtx,
+						client,
+						resolvedPublishAppID,
+						submitRequestTimeout,
+						"asc publish appstore --submit",
+					)
 				} else {
 					submitcli.SubmissionSubscriptionPreflight(submitCtx, client, resolvedPublishAppID, "asc publish appstore --submit")
+					submitcli.SubmissionIAPPreflight(submitCtx, client, resolvedPublishAppID, "asc publish appstore --submit")
 				}
 
 				submitResult, err := submitcli.SubmitResolvedVersion(submitCtx, client, submitcli.SubmitResolvedVersionOptions{
