@@ -82,6 +82,24 @@ func SubmissionSubscriptionPreflightWithTimeout(
 	runSubmissionSubscriptionPreflight(ctx, client, appID, requestTimeout, retryCommand)
 }
 
+// SubmissionIAPPreflight runs the advisory in-app-purchase preflight used by
+// submit-style App Store review flows.
+func SubmissionIAPPreflight(ctx context.Context, client *asc.Client, appID, retryCommand string) {
+	SubmissionIAPPreflightWithTimeout(ctx, client, appID, 0, retryCommand)
+}
+
+// SubmissionIAPPreflightWithTimeout runs in-app-purchase preflight with an
+// explicit request budget when the caller needs a per-phase timeout.
+func SubmissionIAPPreflightWithTimeout(
+	ctx context.Context,
+	client *asc.Client,
+	appID string,
+	requestTimeout time.Duration,
+	retryCommand string,
+) {
+	runSubmissionIAPPreflight(ctx, client, appID, requestTimeout, retryCommand)
+}
+
 // LookupExistingSubmissionForVersion returns the existing legacy submission ID
 // for an App Store version, if one already exists.
 func LookupExistingSubmissionForVersion(ctx context.Context, client *asc.Client, versionID string, requestTimeout time.Duration) (string, error) {
